@@ -29,8 +29,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Snap & Snack Queue",
-    template: "Snap & Snack Queue - %s",
+    default: "Snap & Snack",
+    template: "Snap & Snack - %s",
   },
   description: "Event registration and queue management",
 };

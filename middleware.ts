@@ -22,16 +22,18 @@ export async function middleware(request: NextRequest) {
 
     // 2. Explicit public routes (never require PIN)
     if (
+      pathname === "/" ||
       pathname === "/login" ||
       pathname.startsWith("/guest") ||
       pathname.startsWith("/api/guest") ||
-      pathname.startsWith("/api/intake")
+      pathname.startsWith("/api/intake") ||
+      pathname.startsWith("/api/public")
     ) {
       return NextResponse.next();
     }
 
     // 3. Determine if the path is a protected page or protected API route
-    const isProtectedPage = pathname.startsWith("/admin") || pathname === "/";
+    const isProtectedPage = pathname.startsWith("/admin");
 
     const isProtectedApi =
       pathname.startsWith("/api/admin") ||

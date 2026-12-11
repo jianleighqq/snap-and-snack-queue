@@ -225,7 +225,7 @@ export default function GuestStatusView() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
         <RefreshCw className="h-8 w-8 text-accent animate-spin mb-3" />
-        <Label tone="accent" className="font-mono text-xs">Snap &amp; Snack Queue</Label>
+        <Label tone="accent" className="font-mono text-xs">Snap &amp; Snack</Label>
         <h2 className="font-display text-2xl uppercase tracking-tight text-ink mt-1">
           Loading Your Status
         </h2>
@@ -276,7 +276,7 @@ export default function GuestStatusView() {
       <header className="pt-2 pb-4 text-center">
         <div className="flex items-center justify-between pb-2">
           <span className="font-display text-lg uppercase tracking-wide text-ink">
-            Snap &amp; Snack Queue
+            Snap &amp; Snack
           </span>
           {isReconnecting && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warn/15 text-warn font-mono text-[10px] uppercase font-bold animate-pulse">

@@ -13,7 +13,7 @@ export default function AdminLayoutWrapper({
   const isOperatorRoute = pathname.startsWith("/admin");
 
   if (!isOperatorRoute) {
-    // Pure mobile-first container for guest phone pages (/guest and /gallery)
+    // Pure mobile-first container for guest phone pages (/guest)
     return <main className="min-h-screen bg-paper text-ink">{children}</main>;
   }
 

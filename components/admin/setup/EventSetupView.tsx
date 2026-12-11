@@ -196,7 +196,7 @@ export default function EventSetupView({
       title: "Delete Event",
       message: `Are you sure you want to permanently delete "${targetEvent.name}"? This action cannot be undone.`,
       warningNote: targetEvent.status === "ACTIVE"
-        ? "Caution: You are deleting the currently ACTIVE event. The booth screen will revert to default."
+        ? "Caution: You are deleting the currently ACTIVE event. There will be no active event for incoming registrations."
         : null,
       confirmLabel: "Delete Event",
       variant: "danger",

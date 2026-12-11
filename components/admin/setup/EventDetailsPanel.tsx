@@ -71,7 +71,7 @@ export default function EventDetailsPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: testEmail.trim(),
-          eventName: selectedEvent?.name || "Snap & Snack Queue",
+          eventName: selectedEvent?.name || "Snap & Snack",
         }),
       });
       const data = await res.json().catch(() => ({}));

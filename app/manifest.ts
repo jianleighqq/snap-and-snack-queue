@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Snap & Snack Queue",
-    short_name: "Snap & Snack Queue",
+    name: "Snap & Snack",
+    short_name: "Snap & Snack",
     description: "Event registration and queue management",
     start_url: "/",
     display: "standalone",

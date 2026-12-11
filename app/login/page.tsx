@@ -65,11 +65,11 @@ function LoginForm() {
         <div className="flex items-center gap-3">
           <img
             src="/logo.png"
-            alt="Snap & Snack Queue logo"
+            alt="Snap & Snack logo"
             className="h-10 w-auto object-contain"
           />
           <span className="font-display text-2xl sm:text-3xl uppercase tracking-wider text-ink">
-            Snap &amp; Snack Queue
+            Snap &amp; Snack
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -151,16 +151,6 @@ function LoginForm() {
             )}
           </Pill>
         </form>
-
-        <div className="pt-2 text-center">
-          <button
-            type="button"
-            onClick={() => router.push("/")}
-            className="text-xs font-mono text-muted hover:text-ink underline uppercase tracking-wider"
-          >
-            Return to Attract Screen
-          </button>
-        </div>
       </Tile>
 
       {/* Footer */}

@@ -101,7 +101,7 @@ ${ticketUrl}
           <tr>
             <td style="padding-top: 24px; text-align: center; font-size: 11px; color: #73706b;">
               <span style="font-family: monospace; text-transform: uppercase; letter-spacing: 1px;">
-                Snap &amp; Snack Queue
+                Snap &amp; Snack
               </span>
             </td>
           </tr>
@@ -220,7 +220,7 @@ export async function sendTestEmail(to: string, eventName?: string): Promise<Ema
     to,
     firstName: "Test Guest",
     queueNumber: 1,
-    eventName: eventName || "Snap & Snack Queue Event",
+    eventName: eventName || "Snap & Snack Event",
     guestToken: "test-token-sample-preview",
   });
 }

@@ -54,10 +54,10 @@ export default function OperatorNav() {
             >
               <img
                 src="/logo.png"
-                alt="Snap & Snack Queue logo"
+                alt="Snap & Snack logo"
                 className="h-6 sm:h-7 w-auto object-contain shrink-0"
               />
-              <span className="whitespace-nowrap">Snap &amp; Snack Queue</span>
+              <span className="whitespace-nowrap">Snap &amp; Snack</span>
             </Link>
             <Label className="hidden border-l border-ink/15 pl-3 sm:inline-block shrink-0">
               Operator

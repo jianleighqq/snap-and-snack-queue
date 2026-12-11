@@ -20,8 +20,8 @@ export default function NotFound() {
           The page you are looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="pt-4 flex justify-center">
-          <PillLink href="/" variant="primary" size="lg">
-            Return to Booth
+          <PillLink href="/admin/queue" variant="primary" size="lg">
+            Go to Queue Board
           </PillLink>
         </div>
       </div>

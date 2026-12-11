@@ -8,12 +8,12 @@ test("root metadata defines title template, default, description, and themeColor
   const content = fs.readFileSync(layoutPath, "utf-8");
 
   assert.ok(
-    content.includes('default: "Snap & Snack Queue"'),
+    content.includes('default: "Snap & Snack"'),
     "Root metadata should include default title"
   );
   assert.ok(
-    content.includes('template: "Snap & Snack Queue - %s"'),
-    "Root metadata should include template 'Snap & Snack Queue - %s'"
+    content.includes('template: "Snap & Snack - %s"'),
+    "Root metadata should include template 'Snap & Snack - %s'"
   );
   assert.ok(
     content.includes('description: "Event registration and queue management"'),
@@ -27,6 +27,11 @@ test("root metadata defines title template, default, description, and themeColor
 
 test("route page metadata and privacy robots directives match requirements", () => {
   const routes = [
+    {
+      file: "app/page.tsx",
+      title: "Live Queue",
+      private: false,
+    },
     {
       file: "app/login/layout.tsx",
       title: "Operator Login",

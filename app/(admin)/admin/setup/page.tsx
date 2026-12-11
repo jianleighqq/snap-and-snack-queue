@@ -25,7 +25,7 @@ export default async function EventSetupPage() {
         label="Operator Console"
         title="Event"
         accent="Setup"
-        description="Configure event timings, photo templates, Google Form webhooks, and printer preferences."
+        description="Configure event timings, registration form URL, and test email delivery."
         className="mb-4 shrink-0"
       />
 
