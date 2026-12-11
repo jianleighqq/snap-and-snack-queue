@@ -59,37 +59,11 @@ npm run build
 
 ## Google Form + Apps Script Webhook Setup
 
-1. Create a Google Form with fields for **Full Name** and **Email** (and optionally **Event Code**).
-2. In the Form, click **Responses → Link to Sheets** (or open the Script Editor from the Form's three-dots menu → **Script editor**).
-3. Add an `onFormSubmit(e)` trigger in Apps Script that signs the JSON payload `{ full_name, email, event_code }` with `INTAKE_WEBHOOK_SECRET`:
+Use the ready-to-paste script at [`docs/apps-script-registration.gs`](docs/apps-script-registration.gs).
 
-```javascript
-function onFormSubmit(e) {
-  const responses = e.response.getItemResponses();
-  const payload = JSON.stringify({
-    full_name: responses[0].getResponse(),
-    email: responses[1].getResponse(),
-    event_code: responses[2] ? responses[2].getResponse() : "",
-  });
-
-  const secret = "YOUR_INTAKE_WEBHOOK_SECRET";
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-  const message = timestamp + "." + payload;
-  const sigBytes = Utilities.computeHmacSha256Signature(message, secret);
-  const signature = sigBytes
-    .map((b) => ("0" + (b & 0xff).toString(16)).slice(-2))
-    .join("");
-
-  UrlFetchApp.fetch("https://YOUR_APP_URL/api/intake", {
-    method: "post",
-    contentType: "application/json",
-    headers: {
-      "x-timestamp": timestamp,
-      "x-signature": signature,
-    },
-    payload: payload,
-  });
-}
-```
-
-4. In Apps Script **Triggers**, add an installable trigger for `onFormSubmit` → **From form → On form submit**.
+1. Create a Google Form with questions titled **Full name** and **Email**.
+2. In the Form, open the three-dots menu → **Script editor** and paste [`docs/apps-script-registration.gs`](docs/apps-script-registration.gs).
+3. Update `SITE_URL` at the top of the script to your deployed URL.
+4. In Apps Script **Project Settings → Script Properties**, add `INTAKE_WEBHOOK_SECRET` matching your `.env.local` / Vercel value.
+5. In Apps Script **Triggers**, add an installable trigger for `onFormSubmit` (**From form → On form submit**).
+6. Run `testSubmit()` from the editor to verify the endpoint.
